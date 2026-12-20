@@ -379,6 +379,51 @@ body.nav-mode .nav-speed{left:16px!important;right:auto!important;top:38%!import
 body.nav-mode #map{z-index:2000!important}
 @media(max-height:720px){body.nav-mode .nav-bottom{min-height:155px!important;padding-top:16px!important}body.nav-mode .nav-recentre{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 185px)!important}body.nav-mode .nav-report-button{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 132px)!important}}
 
+
+/* Compact nav controls v38 */
+body.nav-mode .nav-recentre{
+ position:fixed!important;right:16px!important;left:auto!important;
+ bottom:calc(226px + env(safe-area-inset-bottom))!important;
+ width:42px!important;height:42px!important;min-width:42px!important;
+ padding:0!important;margin:0!important;border-radius:50%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;white-space:nowrap!important;font-size:0!important;
+ color:#125c83!important;background:#fff!important;border:1px solid #d8e5ee!important;
+ box-shadow:0 4px 14px #0b304022!important;z-index:2220!important;
+}
+body.nav-mode .nav-recentre::before{content:"⌃";font-size:25px!important;line-height:1!important;font-weight:900!important;display:block!important}
+body.nav-mode .nav-report-button{
+ position:fixed!important;right:16px!important;left:auto!important;
+ bottom:calc(174px + env(safe-area-inset-bottom))!important;
+ width:42px!important;height:42px!important;min-width:42px!important;
+ padding:0!important;margin:0!important;border-radius:50%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;white-space:nowrap!important;font-size:19px!important;
+ color:#172638!important;background:linear-gradient(145deg,#ffe875,#ffc928)!important;
+ border:1px solid #f1cf54!important;box-shadow:0 4px 14px #0b304022!important;z-index:2221!important;
+}
+body.nav-mode .nav-report-button span{display:none!important}
+body.nav-mode .nav-speed{
+ position:fixed!important;left:14px!important;right:auto!important;top:auto!important;
+ bottom:calc(205px + env(safe-area-inset-bottom))!important;
+ width:64px!important;min-width:64px!important;height:auto!important;min-height:0!important;
+ padding:6px!important;gap:5px!important;border-radius:36px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;transform:none!important;overflow:visible!important;
+ background:#ffffffed!important;box-shadow:0 5px 18px #102c3a24!important;z-index:2215!important;
+}
+body.nav-mode .speed-dial{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;border:3px solid #fff!important;box-shadow:0 2px 7px #102c3a25!important}
+body.nav-mode .speed-dial strong{font-size:20px!important;line-height:1!important}
+body.nav-mode .speed-dial span{font-size:9px!important;line-height:1!important}
+body.nav-mode .speed-limit{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;border-width:4px!important}
+body.nav-mode .speed-limit span{font-size:8px!important;letter-spacing:1px!important}
+body.nav-mode .speed-limit strong{font-size:19px!important;line-height:1!important}
+@media(max-height:720px){
+ body.nav-mode .nav-recentre{bottom:calc(194px + env(safe-area-inset-bottom))!important}
+ body.nav-mode .nav-report-button{bottom:calc(145px + env(safe-area-inset-bottom))!important}
+ body.nav-mode .nav-speed{bottom:calc(170px + env(safe-area-inset-bottom))!important}
+}
+
 </style>
 </head>
 <body><div class="app">
