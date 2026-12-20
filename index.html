@@ -309,6 +309,31 @@ body.nav-mode .nav-report-backdrop{z-index:5000!important}
 @media(max-width:390px){body.nav-mode .nav-top{left:9px!important;right:9px!important;padding:15px 82px 14px 11px!important;min-height:100px!important}body.nav-mode .nav-top>div>div:first-child{min-width:39px!important;font-size:37px!important}body.nav-mode .nav-top .nav-turn{font-size:19px!important}body.nav-mode .nav-report-button{right:21px!important;width:53px!important;height:53px!important;border-radius:18px!important}body.nav-mode .nav-speed{left:12px!important;bottom:calc(174px + env(safe-area-inset-bottom))!important}body.nav-mode .speed-limit{width:68px!important;height:68px!important}body.nav-mode .speed-limit strong{font-size:25px!important}body.nav-mode .speed-dial{width:76px!important;height:76px!important}body.nav-mode .speed-dial strong{font-size:27px!important}body.nav-mode .nav-bottom{padding-left:14px!important;padding-right:14px!important}body.nav-mode .nav-bottom .nav-bottom-stats{gap:8px!important}body.nav-mode .nav-mini-stat strong{font-size:21px!important}body.nav-mode .nav-stop{padding:12px 10px!important;font-size:13px!important}body.nav-mode .nav-recentre{right:10px!important;bottom:calc(170px + env(safe-area-inset-bottom))!important}}
 @media(max-height:720px){body.nav-mode .nav-bottom{min-height:130px!important;padding-top:27px!important}body.nav-mode .nav-bottom-note{display:none!important}body.nav-mode .nav-speed{bottom:calc(145px + env(safe-area-inset-bottom))!important}body.nav-mode .nav-recentre{bottom:calc(145px + env(safe-area-inset-bottom))!important}}
 
+/* V34 emergency contrast/layout correction */
+body.nav-mode .nav-top{z-index:5000!important;padding-right:150px!important;min-height:112px!important;background:#101d2b!important;opacity:1!important}
+body.nav-mode .nav-top>div{width:100%!important}
+body.nav-mode .nav-top .eyebrow{color:#72dce9!important;opacity:1!important}
+body.nav-mode .nav-top .nav-turn,body.nav-mode .nav-top .hint{color:#fff!important;opacity:1!important;text-shadow:none!important}
+body.nav-mode .nav-exit{right:84px!important;top:18px!important;z-index:5200!important;background:#263b50!important;color:#fff!important;border-color:#587084!important;opacity:1!important}
+body.nav-mode .nav-report-button{z-index:5300!important;right:25px!important;top:calc(env(safe-area-inset-top) + 25px)!important;opacity:1!important}
+body.nav-mode .nav-speed{z-index:4500!important;left:18px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;flex-direction:column-reverse!important;gap:8px!important;padding:10px!important;border-radius:48px!important;background:#fff!important;border:1px solid #d8e7ed!important;box-shadow:0 7px 22px #102c3a30!important;opacity:1!important}
+body.nav-mode .speed-dial{width:78px!important;height:78px!important;background:#172535!important;border:5px solid #fff!important;color:#fff!important;opacity:1!important}
+body.nav-mode .speed-dial strong,body.nav-mode .speed-dial span{color:#fff!important;opacity:1!important;text-shadow:none!important}
+body.nav-mode .speed-limit{width:78px!important;height:78px!important;background:#fff!important;border:5px solid #d94242!important;opacity:1!important}
+body.nav-mode .speed-limit span{color:#526170!important;opacity:1!important}
+body.nav-mode .speed-limit strong{color:#152536!important;opacity:1!important}
+body.nav-mode .nav-bottom{z-index:5000!important;min-height:160px!important;background:#fff!important;color:#142538!important;opacity:1!important;box-shadow:0 -8px 26px #18384a20!important;padding:32px 18px calc(18px + env(safe-area-inset-bottom))!important}
+body.nav-mode .nav-bottom *{opacity:1!important;text-shadow:none!important}
+body.nav-mode .nav-mini-stat span{color:#63798a!important;font-size:10px!important;font-weight:900!important;letter-spacing:1.3px!important}
+body.nav-mode .nav-mini-stat strong{color:#142538!important;font-size:24px!important;font-weight:900!important}
+body.nav-mode .nav-meta,body.nav-mode .nav-meta span{color:#526b7d!important;font-size:11px!important}
+body.nav-mode .nav-bottom-note{color:#728696!important;font-size:10px!important}
+body.nav-mode .nav-stop{width:auto!important;height:auto!important;min-width:78px!important;min-height:54px!important;padding:13px 16px!important;border-radius:17px!important;background:#079fe5!important;color:#fff!important;font-size:15px!important;display:flex!important;opacity:1!important}
+body.nav-mode .nav-stop:after{content:none!important}
+body.nav-mode .nav-recentre{z-index:4600!important;right:14px!important;bottom:calc(176px + env(safe-area-inset-bottom))!important;top:auto!important;position:fixed!important;background:#fff!important;color:#12678e!important;opacity:1!important;box-shadow:0 5px 18px #102c3a20!important}
+body.nav-mode .leaflet-control-container{z-index:3000!important}
+@media(max-width:390px){body.nav-mode .nav-top{padding-right:135px!important;left:9px!important;right:9px!important}body.nav-mode .nav-exit{right:74px!important}body.nav-mode .nav-report-button{right:18px!important;width:52px!important;height:52px!important}body.nav-mode .nav-speed{left:10px!important}body.nav-mode .speed-dial,body.nav-mode .speed-limit{width:68px!important;height:68px!important}body.nav-mode .nav-bottom{padding-left:13px!important;padding-right:13px!important}body.nav-mode .nav-mini-stat strong{font-size:21px!important}}
+
 </style>
 </head>
 <body><div class="app">
