@@ -226,6 +226,29 @@ body.nav-mode .nav-report-button:before{content:"";position:absolute;inset:-7px;
 @media(max-height:720px){body.nav-mode .nav-speed{bottom:calc(145px + env(safe-area-inset-bottom))}body.nav-mode .nav-bottom{padding-top:25px}body.nav-mode .nav-bottom-note{display:none}body.nav-mode .nav-top{min-height:92px;padding-top:14px;padding-bottom:14px}}
 @media(max-width:380px){body.nav-mode .nav-top{padding-right:96px;padding-left:10px}body.nav-mode .nav-top>div>div:first-child{font-size:38px!important;min-width:38px}body.nav-mode .nav-turn{font-size:20px}body.nav-mode .nav-report-button{right:21px;width:52px;height:52px}}
 
+
+/* Perspective navigation map — tilt the road scene, keep HUD overlays flat */
+body.nav-mode #map{
+  transform:perspective(1050px) rotateX(19deg) scale(1.20)!important;
+  transform-origin:50% 62%!important;
+  backface-visibility:hidden;
+  will-change:transform;
+  overflow:hidden;
+  background:#dce9c8;
+}
+body.nav-mode #map .leaflet-map-pane{transform-style:preserve-3d}
+body.nav-mode #map .leaflet-control-container{transform:perspective(1050px) rotateX(-19deg);transform-origin:50% 62%}
+body.nav-mode .nav-overlay,body.nav-mode .nav-report-button,body.nav-mode .nav-report-backdrop{transform:none!important}
+body.nav-mode #map:after{content:"";position:absolute;z-index:650;pointer-events:none;inset:0;background:linear-gradient(180deg,rgba(225,243,248,.24) 0%,transparent 28%,transparent 72%,rgba(7,32,48,.08) 100%);border:0}
+@media(max-width:600px){
+ body.nav-mode #map{transform:perspective(900px) rotateX(21deg) scale(1.24)!important;transform-origin:50% 60%!important}
+ body.nav-mode #map .leaflet-control-container{transform:perspective(900px) rotateX(-21deg);transform-origin:50% 60%}
+}
+@media(max-height:680px){
+ body.nav-mode #map{transform:perspective(1050px) rotateX(16deg) scale(1.16)!important;transform-origin:50% 60%!important}
+}
+@media(prefers-reduced-motion:reduce){body.nav-mode #map{transform:none!important}}
+
 </style>
 </head>
 <body><div class="app">
