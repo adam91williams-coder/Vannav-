@@ -151,7 +151,7 @@ body.nav-mode .page.active>*:not(.mapcard){display:none!important}
 body.nav-mode .page.active .mapcard{display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
 body.nav-mode .mapcard>h3,body.nav-mode .mapcard>.card,body.nav-mode .mapcard>p{display:none!important}
 body.nav-mode #map{position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#eaf4f8!important;transform:none!important;transform-origin:center!important;filter:none!important;z-index:2000!important}
-body.nav-mode #map .leaflet-pane,body.nav-mode #map .leaflet-tile-pane,body.nav-mode #map .leaflet-overlay-pane,body.nav-mode #map .leaflet-marker-pane{transform:none}
+/* Map rotation plugin controls pane transforms in navigation mode */
 body.nav-mode .nav-overlay{display:block!important;position:fixed!important;z-index:3000!important;pointer-events:auto}
 body.nav-mode .nav-top{top:max(12px,env(safe-area-inset-top))!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;padding:14px 15px!important;border:1px solid #ffffffa8!important;border-radius:20px!important;background:rgba(255,255,255,.94)!important;color:#123047!important;box-shadow:0 8px 30px #15364a20!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
 body.nav-mode .nav-top .nav-turn{font-size:22px!important;line-height:1.16!important;letter-spacing:-.35px!important;margin:6px 0!important;color:#123047!important}
@@ -251,7 +251,7 @@ body.nav-mode #map:after{content:"";position:absolute;z-index:650;pointer-events
 
 
 /* Stabilise navigation: no CSS perspective transforms; rotate actual Leaflet map */
-body.nav-mode #map,body.nav-mode #map .leaflet-pane,body.nav-mode #map .leaflet-control-container{transform:none!important;filter:none!important}
+body.nav-mode #map,body.nav-mode #map .leaflet-control-container{transform:none!important;filter:none!important}
 body.nav-mode .mapcard>*:not(#map){display:none!important}
 body.nav-mode .mapcard{overflow:hidden!important;background:#dfe9d2!important}
 body.nav-mode #map{overflow:hidden!important;clip-path:inset(0)!important}
