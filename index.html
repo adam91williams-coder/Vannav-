@@ -361,6 +361,24 @@ body.nav-mode .nav-meta,body.nav-mode .nav-bottom-note{display:none!important}
 body.nav-mode .nav-recentre{right:13px!important;bottom:calc(158px + env(safe-area-inset-bottom))!important;top:auto!important;z-index:4600!important;padding:11px 14px!important;background:#fff!important;border:1px solid #e2edf2!important;color:#14678b!important;box-shadow:0 5px 18px #102c3a20!important}
 @media(max-width:390px){body.nav-mode .nav-top{left:9px!important;right:9px!important;padding-left:10px!important;padding-right:82px!important;min-height:106px!important}body.nav-mode .nav-top>div>div:first-child{min-width:35px!important;font-size:35px!important}body.nav-mode .nav-report-button{right:17px!important;width:54px!important;height:54px!important;border-radius:18px!important}body.nav-mode .nav-speed{left:10px!important;bottom:calc(163px + env(safe-area-inset-bottom))!important;padding:6px!important}body.nav-mode .speed-dial{width:70px!important;height:70px!important}body.nav-mode .speed-dial strong{font-size:26px!important}body.nav-mode .speed-limit{width:65px!important;height:65px!important}body.nav-mode .speed-limit strong{font-size:23px!important}body.nav-mode .nav-bottom{padding-left:13px!important;padding-right:13px!important}body.nav-mode .nav-stop{min-width:72px!important;padding:10px!important;font-size:13px!important}body.nav-mode .nav-recentre{bottom:calc(155px + env(safe-area-inset-bottom))!important;right:9px!important}}
 
+
+/* Navigation UI fix v37 — controls are inside the document stylesheet */
+body.nav-mode .nav-top{top:max(12px,env(safe-area-inset-top))!important;left:14px!important;right:14px!important;min-height:112px!important;padding:18px 16px!important;border-radius:24px!important;background:linear-gradient(145deg,#102538 0%,#071725 100%)!important;border:1px solid #385267!important;box-shadow:0 12px 34px #07172555!important;color:#fff!important;z-index:2205!important}
+body.nav-mode .nav-top .eyebrow{color:#65e3ef!important;letter-spacing:3px!important;font-weight:900!important}
+body.nav-mode .nav-top .nav-turn{color:#fff!important;font-size:clamp(21px,5.4vw,27px)!important;line-height:1.12!important;margin:8px 0!important}
+body.nav-mode .nav-top .hint{color:#b9cbd8!important}
+body.nav-mode .nav-bottom{left:0!important;right:0!important;bottom:0!important;border:0!important;border-radius:28px 28px 0 0!important;padding:22px 24px max(24px,env(safe-area-inset-bottom))!important;background:linear-gradient(180deg,#fff 0%,#f7fbff 100%)!important;box-shadow:0 -8px 36px #0a25352a!important;color:#102538!important;z-index:2202!important;min-height:184px!important}
+body.nav-mode .nav-bottom .nav-mini-stat span{color:#668093!important;font-size:11px!important;letter-spacing:2px!important;font-weight:900!important}
+body.nav-mode .nav-bottom .nav-mini-stat strong{color:#102538!important;font-size:29px!important;font-weight:900!important}
+body.nav-mode .nav-bottom .nav-meta{color:#688093!important}
+body.nav-mode .nav-bottom .nav-bottom-note{color:#8a9ba7!important;font-size:10px!important}
+body.nav-mode .nav-recentre{position:fixed!important;right:18px!important;left:auto!important;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 215px)!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border:1px solid #d8e5ee!important;border-radius:50%!important;background:#fff!important;color:#12618a!important;box-shadow:0 5px 18px #0b304026!important;font-size:24px!important;font-weight:900!important;line-height:1!important;display:grid!important;place-items:center!important;z-index:2210!important}
+body.nav-mode .nav-report-button{position:fixed!important;right:18px!important;left:auto!important;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 160px)!important;width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;border-radius:50%!important;border:1px solid #f4d76a!important;background:linear-gradient(145deg,#ffe879,#ffca35)!important;color:#132638!important;box-shadow:0 5px 18px #0b30402b!important;font-size:19px!important;display:grid!important;place-items:center!important;z-index:2211!important}
+body.nav-mode .nav-report-button span{display:none!important}
+body.nav-mode .nav-speed{left:16px!important;right:auto!important;top:38%!important;transform:none!important;z-index:2208!important}
+body.nav-mode #map{z-index:2000!important}
+@media(max-height:720px){body.nav-mode .nav-bottom{min-height:155px!important;padding-top:16px!important}body.nav-mode .nav-recentre{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 185px)!important}body.nav-mode .nav-report-button{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 132px)!important}}
+
 </style>
 </head>
 <body><div class="app">
@@ -420,7 +438,7 @@ const map=L.map('map',{zoomControl:true}).setView([51.752,-1.258],10);
 let navMapBearing=0,mapPaneRef=map._mapPane,baseMapPaneTransform=mapPaneRef.style.transform||'';
 const originalSetTransform=L.DomUtil.setTransform;
 L.DomUtil.setTransform=function(el,point,scale){originalSetTransform.call(this,el,point,scale);if(el===mapPaneRef){baseMapPaneTransform=el.style.transform||'';applyNavMapTransform()}};
-function applyNavMapTransform(){if(!mapPaneRef||!document.body.classList.contains('nav-mode'))return;const bearing=Number.isFinite(navMapBearing)?navMapBearing:0;mapPaneRef.style.transformOrigin='50% 50%';mapPaneRef.style.transform=(baseMapPaneTransform||'translate3d(0px, 0px, 0px)')+' perspective(1100px) rotateX(42deg) rotateZ('+(-bearing)+'deg) scale(1.13)';}
+function applyNavMapTransform(){if(!mapPaneRef)return;/* Preserve Leaflet's own pan transform; phone tilt must not rotate the map. */mapPaneRef.style.transform=baseMapPaneTransform||mapPaneRef.style.transform||'translate3d(0px, 0px, 0px)';}
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
 let routeLayer=null,markers=[],userCoords=null,currentSteps=[],navWatchId=null,navActive=false,navMarker=null,lastAnnouncedIndex=-1,plannedStops=[],currentTargetIndex=1,offRouteCount=0,rerouting=false,lastRerouteAt=0,headingDegrees=null,lastGpsPoint=null,lastSpeedPoint=null,lastSpeedTime=0,navDistancePoint=null,navRemainingMeters=null,smoothedSpeedMps=null,orientationHandler=null,followUser=true,driveOnly=false;
 const defaultPrefs=[['Tolls and toll roads','allow'],['M6 Toll and Dartford Crossing','allow'],['Congestion and clean-air charges','allow'],['HGV-only restrictions','allow'],['Steep gradients','allow'],['Low bridges and height limits','avoid'],['Width restrictions','avoid'],['Weight and axle limits','avoid'],['Length restrictions','avoid'],['Bus lanes and bus gates','avoid'],['Goods vehicle access restrictions','avoid'],['Pedestrian and restricted-access zones','avoid'],['Private roads','avoid'],['Narrow or single-track roads','avoid'],['Unsuitable rural roads','avoid'],['Unpaved roads','avoid']];
@@ -437,7 +455,7 @@ $('savePrefs').addEventListener('click',()=>{const p={};document.querySelectorAl
 function geocode(q){return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q)).then(r=>{if(!r.ok)throw Error('Place search unavailable');return r.json()}).then(a=>{if(!a.length)throw Error('Place not found: '+q);return {lat:+a[0].lat,lon:+a[0].lon,name:a[0].display_name}})}
 function bearingBetween(a,b){const rad=x=>x*Math.PI/180,deg=x=>((x%360)+360)%360;const y=Math.sin(rad(b.lon-a.lon))*Math.cos(rad(b.lat));const x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon-a.lon));return deg(Math.atan2(y,x)*180/Math.PI)}
 function setHeading(deg){if(!Number.isFinite(deg))return;headingDegrees=((deg%360)+360)%360;navMapBearing=headingDegrees;applyNavMapTransform();const el=(navMarker&&navMarker.getElement())?navMarker.getElement().querySelector('.arrow-shape'):null;if(el)el.style.transform='rotate('+headingDegrees+'deg)';$('fullNavRoad').textContent=(headingDegrees<22.5||headingDegrees>=337.5?'Heading north':headingDegrees<67.5?'Heading north-east':headingDegrees<112.5?'Heading east':headingDegrees<157.5?'Heading south-east':headingDegrees<202.5?'Heading south':headingDegrees<247.5?'Heading south-west':headingDegrees<292.5?'Heading west':'Heading north-west')}
-function enableCompass(){if(orientationHandler)return;const start=()=>{orientationHandler=e=>{let h;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(typeof e.alpha==='number')h=360-e.alpha;if(Number.isFinite(h))setHeading(h)};window.addEventListener('deviceorientation',orientationHandler,true)};if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(s=>{if(s==='granted')start()}).catch(()=>{})}else if(typeof DeviceOrientationEvent!=='undefined')start()}
+function enableCompass(){/* Disabled intentionally: device tilt is not vehicle heading. GPS course is used while moving. */}
 function metresBetween(a,b){const rad=x=>x*Math.PI/180,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),lat1=rad(a.lat),lat2=rad(b.lat),h=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;return 6371000*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
 function stepText(step){const m=step.maneuver||{},type=m.type||'continue',mod=m.modifier||'',road=step.name?' onto '+step.name:'';let action='Continue';if(type==='turn')action='Turn '+mod;else if(type==='new name'||type==='continue')action=mod==='straight'?'Continue straight':'Continue';else if(type==='merge')action='Merge '+mod;else if(type==='fork')action='Keep '+mod+' at the fork';else if(type==='roundabout'||type==='rotary')action='At the roundabout, take the exit';else if(type==='on ramp')action='Take the ramp';else if(type==='off ramp')action='Take the exit ramp';else if(type==='end of road')action='At the end of the road, turn '+mod;else if(type==='arrive')action='You have arrived';else if(type==='depart')action='Start by continuing';return action+road}
 function sayTurn(message){if($('voiceNav').checked&&'speechSynthesis' in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.rate=0.95;window.speechSynthesis.speak(u)}}
@@ -466,57 +484,3 @@ addStop();initPrefs();loadVan();loadReports();setTimeout(()=>map.invalidateSize(
 })();
 </script>
 </body></html>
-
-/* Navigation control layout refresh v36 */
-body.nav-mode .nav-top{
-  top:max(12px,env(safe-area-inset-top))!important;
-  left:14px!important;right:14px!important;
-  min-height:116px!important;padding:18px 16px!important;
-  border-radius:24px!important;background:linear-gradient(145deg,#102538 0%,#071725 100%)!important;
-  border:1px solid #385267!important;box-shadow:0 12px 34px #07172555!important;color:#fff!important;
-  z-index:2205!important
-}
-body.nav-mode .nav-top .eyebrow{color:#65e3ef!important;letter-spacing:3px!important;font-weight:900!important}
-body.nav-mode .nav-top .nav-turn{color:#fff!important;font-size:clamp(21px,5.4vw,27px)!important;line-height:1.12!important;margin:8px 0!important}
-body.nav-mode .nav-top .hint{color:#b9cbd8!important}
-body.nav-mode .nav-exit{flex:0 0 auto!important;align-self:flex-start!important}
-body.nav-mode .nav-bottom{
-  left:0!important;right:0!important;bottom:0!important;
-  border:0!important;border-radius:28px 28px 0 0!important;
-  padding:22px 24px max(24px,env(safe-area-inset-bottom))!important;
-  background:linear-gradient(180deg,#ffffff 0%,#f7fbff 100%)!important;
-  box-shadow:0 -8px 36px #0a25352a!important;color:#102538!important;z-index:2202!important;
-  min-height:184px!important
-}
-body.nav-mode .nav-bottom .nav-mini-stat span{color:#668093!important;font-size:11px!important;letter-spacing:2px!important;font-weight:900!important}
-body.nav-mode .nav-bottom .nav-mini-stat strong{color:#102538!important;font-size:29px!important;font-weight:900!important}
-body.nav-mode .nav-bottom .nav-meta{color:#688093!important}
-body.nav-mode .nav-bottom .nav-bottom-note{color:#8a9ba7!important;font-size:10px!important}
-body.nav-mode .nav-recentre{
-  position:fixed!important;left:auto!important;right:18px!important;
-  bottom:calc(max(24px,env(safe-area-inset-bottom)) + 215px)!important;
-  width:46px!important;height:46px!important;min-width:46px!important;
-  padding:0!important;border:1px solid #d8e5ee!important;border-radius:50%!important;
-  background:#fff!important;color:#12618a!important;box-shadow:0 5px 18px #0b304026!important;
-  font-size:25px!important;font-weight:900!important;line-height:1!important;
-  display:grid!important;place-items:center!important;z-index:2210!important
-}
-body.nav-mode .nav-report-button{
-  position:fixed!important;left:auto!important;right:18px!important;
-  bottom:calc(max(24px,env(safe-area-inset-bottom)) + 155px)!important;
-  width:46px!important;height:46px!important;min-width:46px!important;
-  padding:0!important;border-radius:50%!important;border:1px solid #f4d76a!important;
-  background:linear-gradient(145deg,#ffe879,#ffca35)!important;color:#132638!important;
-  box-shadow:0 5px 18px #0b30402b!important;font-size:20px!important;
-  display:grid!important;place-items:center!important;z-index:2211!important
-}
-body.nav-mode .nav-report-button span{display:none!important}
-body.nav-mode .nav-speed{left:16px!important;right:auto!important;top:38%!important;transform:none!important;z-index:2208!important}
-body.nav-mode .speed-dial,body.nav-mode .speed-limit{box-shadow:0 8px 24px #10253826!important}
-body.nav-mode #map{z-index:2000!important}
-@media(max-height:720px){
- body.nav-mode .nav-bottom{min-height:155px!important;padding-top:16px!important}
- body.nav-mode .nav-recentre{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 185px)!important}
- body.nav-mode .nav-report-button{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 128px)!important}
-}
-
