@@ -95,13 +95,43 @@ body.nav-mode .nav-turn{color:#102f48}
 @media(min-width:700px){.content{padding:18px;gap:16px}.hero{min-height:210px;padding:27px}.hero h2{font-size:34px}#map{height:430px}}
 @media(max-width:390px){.hero{min-height:166px;padding:17px}.hero h2{font-size:25px}.hero p{font-size:11px}.hero:after{font-size:61px;right:7px}.content{padding:9px}.card{padding:13px}.btn{padding:12px 9px;font-size:14px}}
 
+
+/* Dedicated illustrated home screen inspired by the supplied VanNav concept */
+.home-art{height:250px;position:relative;overflow:hidden;border-radius:25px;background:linear-gradient(#a6e9ff 0%,#e0f9ff 70%,#b2e9b0 70%,#75d58c 100%);display:flex;align-items:center;flex-direction:column;padding-top:16px;box-shadow:inset 0 -3px 0 #ffffff80}
+.home-cloud{position:absolute;width:64px;height:19px;border-radius:30px;background:#ffffffc9;top:35px}
+.home-cloud:before,.home-cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;bottom:0}
+.home-cloud:before{width:26px;height:26px;left:10px}.home-cloud:after{width:35px;height:31px;left:26px}
+.cloud-one{left:12px}.cloud-two{right:20px;top:58px;transform:scale(.75)}
+.home-hills{position:absolute;bottom:0;left:0;right:0;height:75px;background:linear-gradient(160deg,transparent 0 15%,#55c878 16% 45%,transparent 46%),linear-gradient(25deg,#80d982 0 43%,transparent 44%),linear-gradient(160deg,transparent 0 42%,#3dbb70 43% 67%,transparent 68%)}
+.home-van{z-index:1;font-size:85px;line-height:1.1;filter:drop-shadow(0 5px 1px #17445a24);margin-top:8px}
+.home-brand{z-index:1;font-weight:950;font-size:42px;letter-spacing:-2px;color:#102b43;text-shadow:0 2px #fff8;margin-top:-2px}
+.home-tag{z-index:1;background:#d9fa79;color:#152c22;border-radius:100px;padding:5px 13px;font-size:12px;font-weight:900;letter-spacing:.3px;box-shadow:0 2px 0 #fff6}
+.home-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home-action{border:0;border-radius:22px;padding:16px 10px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:white;box-shadow:0 5px 0 #123a5420}
+.home-action span{font-size:37px;line-height:1}.home-action b{font-size:16px}
+.plan-action{background:linear-gradient(145deg,#1686f7,#05b9e4)}.drive-action{background:linear-gradient(145deg,#8a4df0,#6037d8)}
+.home-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.home-shortcuts button{background:#fff;border:1px solid #d5eaf3;border-radius:18px;padding:13px 5px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#17354b;box-shadow:0 3px 0 #b9deed55}
+.home-shortcuts span{font-size:27px}.home-shortcuts b{font-size:13px}
+.home-report{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1px solid #d3e9f2;background:#fff;border-radius:18px;padding:14px;color:#15344b;box-shadow:0 3px 0 #b9deed55}
+.home-report>span:first-child{font-size:29px}.home-report b,.home-report small{display:block}.home-report small{font-size:12px;color:#607f93;margin-top:2px}.home-chevron{margin-left:auto;font-size:28px;color:#1686d5}
+.home-footnote{text-align:center;color:#6a8ba0;font-size:11px;padding:3px}
+@media(min-width:700px){#page-home.active{grid-template-columns:1fr 1fr;align-items:start}#page-home .home-art,#page-home .home-actions,#page-home .home-shortcuts,#page-home .home-report,#page-home .home-footnote{grid-column:span 2}.home-art{height:300px}.home-van{font-size:100px}.home-brand{font-size:50px}}
+
 </style>
 </head>
 <body><div class="app">
 <header class="top"><div class="brand"><div class="logo">V</div><div><h1>VanNav</h1><small>BUILT AROUND YOUR VAN</small></div><div class="status">● BETA</div></div></header>
 <main class="content">
 <section class="hero"><div class="eyebrow">Your journey, your vehicle</div><h2>Plan smarter.<br>Drive with confidence.</h2><p>Journey planning designed around the real dimensions of your work van — with clear warnings where route safety hasn't been verified.</p></section>
-<section class="page active" data-page="plan" id="page-plan">
+<section class="page active" data-page="home" id="page-home">
+<div class="home-art"><div class="home-cloud cloud-one"></div><div class="home-cloud cloud-two"></div><div class="home-hills"></div><div class="home-van">🚐</div><div class="home-brand">VanNav</div><div class="home-tag">VAN-SAFE NAVIGATION</div></div>
+<div class="home-actions"><button class="home-action plan-action" data-go="plan"><span>⌕</span><b>Plan a Route</b></button><button class="home-action drive-action" data-go="plan"><span>➤</span><b>Drive Now</b></button></div>
+<div class="home-shortcuts"><button data-go="van"><span>🚐</span><b>My Van</b></button><button data-go="reports"><span>❗</span><b>Reports</b></button><button data-go="roads"><span>⚙️</span><b>Settings</b></button></div>
+<button class="home-report" data-go="reports"><span>📸</span><span><b>Quick Report</b><small>Report a hazard in a tap</small></span><span class="home-chevron">›</span></button>
+<div class="home-footnote">Made for your van. Built for the road.</div>
+</section>
+<section class="page" data-page="plan" id="page-plan">
 <div class="card planner"><h3>🧭 Plan a journey</h3><div class="field"><label for="origin">STARTING POINT</label><input id="origin" placeholder="e.g. Oxford, UK" autocomplete="street-address"></div><div class="field"><label for="destination">FINAL DESTINATION</label><input id="destination" placeholder="Enter final destination or postcode" autocomplete="street-address"></div><div class="field"><label>STOPS ALONG THE WAY</label><div id="stopsList"></div><button type="button" class="btn secondary" id="addStop" style="width:100%;margin-top:8px">＋ Add another stop</button><p class="hint">Add stops in the order you want to visit them. Enter a stop duration if you want it included in your estimated finish time.</p></div><div class="row"><button class="btn secondary" id="useLocation">◎ Use my location</button><button class="btn" id="planRoute">Plan journey ↗</button></div><p class="hint" id="routeMessage" aria-live="polite">Enter a start, any stops and a final destination, then tap Plan journey.</p><div class="stats"><div class="stat"><strong id="distance">—</strong><span>TOTAL DISTANCE</span></div><div class="stat"><strong id="duration">—</strong><span>DRIVE + STOPS*</span></div><div class="stat"><strong id="finish">—</strong><span>EST. FINISH*</span></div></div></div>
 <div class="card mapcard"><h3>🗺️ Route map <span class="chip">LIVE MAP</span></h3><div id="map" role="application" aria-label="Map showing your location and planned route"></div><div class="card" style="margin-top:12px;background:#092235"><div class="eyebrow">Turn-by-turn navigation</div><h3 id="navInstruction" style="font-size:20px;margin:8px 0">Plan a route first</h3><p id="navSubtext" class="hint" aria-live="polite">After planning, press Start navigation and allow location access.</p><div class="row"><button class="btn" id="startNav" disabled>▶ Start navigation</button><button class="btn secondary" id="stopNav" disabled>■ End</button></div><label class="toggle" style="margin-top:8px"><span><b>Voice instructions</b><small>Read upcoming turns aloud when supported</small></span><input type="checkbox" id="voiceNav" checked></label></div><p class="hint">Map data © OpenStreetMap contributors. Route previews use a public demonstration service and do not check vehicle restrictions.</p></div>
 </section>
@@ -123,7 +153,7 @@ body.nav-mode .nav-turn{color:#102f48}
 <div class="notice">Please don't interact with your phone while driving. Make or confirm reports only when safely parked; continuous hands-free listening is not enabled in this prototype.</div>
 </section>
 </main><div class="footer">VanNav prototype · Not for safety-critical navigation · Drive safely</div>
-<nav class="tabs" aria-label="Main navigation"><button class="active" data-tab="plan"><span>⌖</span>Plan</button><button data-tab="van"><span>🚐</span>My van</button><button data-tab="roads"><span>⚑</span>Roads</button><button data-tab="reports"><span>◉</span>Reports</button></nav>
+<nav class="tabs" aria-label="Main navigation"><button class="active" data-tab="home"><span>⌂</span>Home</button><button data-tab="plan"><span>⌖</span>Plan</button><button data-tab="van"><span>🚐</span>My van</button><button data-tab="roads"><span>⚑</span>Roads</button><button data-tab="reports"><span>◉</span>Reports</button></nav>
 </div>
 <div class="nav-overlay nav-top" id="navTopOverlay"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:28px">↱</div><div style="flex:1;min-width:0"><div class="eyebrow">NEXT INSTRUCTION</div><div class="nav-turn" id="fullNavInstruction">Start navigation</div><div class="hint" id="fullNavRoad">Waiting for GPS</div></div><button class="nav-exit" id="exitFullNav" type="button">Exit</button></div></div><div class="nav-overlay nav-bottom" id="navBottomOverlay"><div class="nav-meta"><span id="fullNavStatus">VanNav navigation</span><span id="fullNavAccuracy">GPS waiting</span></div><div class="stats"><div class="stat"><strong id="fullNavDistance">—</strong><span>ROUTE LEFT*</span></div><div class="stat"><strong id="fullNavEta">—</strong><span>EST. ARRIVAL*</span></div><div class="stat"><strong id="fullNavNext">—</strong><span>NEXT TURN</span></div></div><p class="hint" style="margin:10px 0 0">Experimental navigation only. It does not check van restrictions or live traffic.</p><div class="row"><button class="btn secondary" id="recenterNav" type="button">◎ Re-centre</button><button class="btn" id="endFullNav" type="button">End navigation</button></div></div>\n<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -139,6 +169,7 @@ function initPrefs(){const prefs=load('vannav-prefs',{});$('preferences').innerH
 function loadVan(){const v=load('vannav-van',{});for(const id of ['vanName','height','width','length','weight','axle'])if(v[id]!==undefined)$(id).value=v[id]}
 function loadReports(){const rs=load('vannav-reports',[]);$('reportList').innerHTML=rs.length?rs.slice().reverse().map(r=>'<div class="report"><b>'+escapeHtml(r.type)+'</b><small>'+escapeHtml(r.time)+' · '+escapeHtml(r.place)+'</small>'+(r.note?'<p>'+escapeHtml(r.note)+'</p>':'')+'</div>').join(''):'<p class="hint">No reports yet.</p>'}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const target=b.dataset.go;const tab=document.querySelector('[data-tab="'+target+'"]');if(tab)tab.click()}));
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.dataset.page===b.dataset.tab));if(b.dataset.tab==='plan')setTimeout(()=>map.invalidateSize(),100)}));
 $('saveVan').addEventListener('click',()=>{const v={};for(const id of ['vanName','height','width','length','weight','axle'])v[id]=$(id).value;save('vannav-van',v);$('vanSaved').textContent='Vehicle profile saved on this device.'});
 $('savePrefs').addEventListener('click',()=>{const p={};document.querySelectorAll('[data-pref]').forEach(s=>p[s.dataset.pref]=s.value);save('vannav-prefs',p);$('prefsSaved').textContent='Road preferences saved on this device.'});
