@@ -1,4 +1,4 @@
-const CACHE_NAME = "vannav-shell-v32";
+const CACHE_NAME = "vannav-shell-v33";
 const SHELL = ["./", "./index.html", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)));
