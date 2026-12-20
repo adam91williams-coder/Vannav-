@@ -1,0 +1,10 @@
+{
+  "name": "VanNav — Van-focused journey planner",
+  "short_name": "VanNav",
+  "description": "A mobile-first van journey planning prototype.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071c2d",
+  "theme_color": "#071c2d"
+}
