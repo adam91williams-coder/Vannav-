@@ -279,6 +279,28 @@ body.nav-mode .content>.page[data-page="plan"] .mapcard>#map{position:fixed!impo
 body.nav-mode .nav-top,body.nav-mode .nav-bottom,body.nav-mode .nav-speed{z-index:4200!important}
 body.nav-mode .nav-report-button{z-index:4300!important}
 
+
+/* HARD FIX: navigation is an immersive screen; never show the page hero or site chrome */
+body.nav-mode .hero,
+body.nav-mode header.top,
+body.nav-mode .tabs,
+body.nav-mode .footer,
+body.nav-mode .content > .page:not([data-page="plan"]),
+body.nav-mode .content > .page[data-page="plan"] > :not(.mapcard) { display:none !important; }
+body.nav-mode, body.nav-mode html { overflow:hidden !important; }
+body.nav-mode .app { display:block !important; width:100% !important; max-width:none !important; height:100dvh !important; min-height:100dvh !important; padding:0 !important; margin:0 !important; overflow:hidden !important; }
+body.nav-mode .content { display:block !important; position:fixed !important; inset:0 !important; width:100vw !important; height:100dvh !important; padding:0 !important; margin:0 !important; overflow:hidden !important; }
+body.nav-mode .content > .page[data-page="plan"] { display:block !important; position:fixed !important; inset:0 !important; width:100vw !important; height:100dvh !important; padding:0 !important; margin:0 !important; overflow:hidden !important; background:transparent !important; }
+body.nav-mode .content > .page[data-page="plan"] .mapcard { display:block !important; position:fixed !important; inset:0 !important; width:100vw !important; height:100dvh !important; padding:0 !important; margin:0 !important; border:0 !important; border-radius:0 !important; background:transparent !important; overflow:hidden !important; }
+body.nav-mode #map { position:fixed !important; inset:0 !important; width:100vw !important; height:100dvh !important; min-height:100dvh !important; transform:none !important; filter:none !important; z-index:1 !important; }
+body.nav-mode #map .leaflet-pane { transform-origin:50% 50%; }
+body.nav-mode .nav-overlay { position:fixed !important; z-index:5000 !important; }
+body.nav-mode .nav-top { top:max(12px,env(safe-area-inset-top)) !important; }
+body.nav-mode .nav-bottom { bottom:0 !important; left:0 !important; right:0 !important; border-radius:24px 24px 0 0 !important; padding-bottom:calc(18px + env(safe-area-inset-bottom)) !important; }
+body.nav-mode .nav-speed { z-index:5000 !important; }
+body.nav-mode .nav-report-button { z-index:5100 !important; }
+body.nav-mode .leaflet-control-zoom { margin-top:170px !important; }
+
 </style>
 </head>
 <body><div class="app">
@@ -351,7 +373,7 @@ $('saveVan').addEventListener('click',()=>{const v={};for(const id of ['vanName'
 $('savePrefs').addEventListener('click',()=>{const p={};document.querySelectorAll('[data-pref]').forEach(s=>p[s.dataset.pref]=s.value);save('vannav-prefs',p);$('prefsSaved').textContent='Road preferences saved on this device.'});
 function geocode(q){return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q)).then(r=>{if(!r.ok)throw Error('Place search unavailable');return r.json()}).then(a=>{if(!a.length)throw Error('Place not found: '+q);return {lat:+a[0].lat,lon:+a[0].lon,name:a[0].display_name}})}
 function bearingBetween(a,b){const rad=x=>x*Math.PI/180,deg=x=>((x%360)+360)%360;const y=Math.sin(rad(b.lon-a.lon))*Math.cos(rad(b.lat));const x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon-a.lon));return deg(Math.atan2(y,x)*180/Math.PI)}
-function setHeading(deg){if(!Number.isFinite(deg))return;headingDegrees=((deg%360)+360)%360;if(navActive&&typeof map.setBearing==='function'){try{map.setBearing(-headingDegrees,{animate:true,duration:.25})}catch(e){try{map.setBearing(-headingDegrees)}catch(ignore){}}}const el=(navMarker&&navMarker.getElement())?navMarker.getElement().querySelector('.arrow-shape'):null;if(el)el.style.transform='rotate(0deg)';$('fullNavRoad').textContent=(headingDegrees<22.5||headingDegrees>=337.5?'Heading north':headingDegrees<67.5?'Heading north-east':headingDegrees<112.5?'Heading east':headingDegrees<157.5?'Heading south-east':headingDegrees<202.5?'Heading south':headingDegrees<247.5?'Heading south-west':headingDegrees<292.5?'Heading west':'Heading north-west')}
+function setHeading(deg){if(!Number.isFinite(deg))return;headingDegrees=((deg%360)+360)%360;if(navActive&&typeof map.setBearing==='function'){try{map.setBearing(-headingDegrees,{animate:true,duration:.25})}catch(e){try{map.setBearing(-headingDegrees)}catch(ignore){}}}else if(navActive){const pane=map.getPane('mapPane');if(pane){pane.style.transformOrigin='50% 50%';pane.style.transform='rotate('+(-headingDegrees)+'deg)';}}const el=(navMarker&&navMarker.getElement())?navMarker.getElement().querySelector('.arrow-shape'):null;if(el)el.style.transform='rotate(0deg)';$('fullNavRoad').textContent=(headingDegrees<22.5||headingDegrees>=337.5?'Heading north':headingDegrees<67.5?'Heading north-east':headingDegrees<112.5?'Heading east':headingDegrees<157.5?'Heading south-east':headingDegrees<202.5?'Heading south':headingDegrees<247.5?'Heading south-west':headingDegrees<292.5?'Heading west':'Heading north-west')}
 function enableCompass(){if(orientationHandler)return;const start=()=>{orientationHandler=e=>{let h;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(typeof e.alpha==='number')h=360-e.alpha;if(Number.isFinite(h))setHeading(h)};window.addEventListener('deviceorientation',orientationHandler,true)};if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(s=>{if(s==='granted')start()}).catch(()=>{})}else if(typeof DeviceOrientationEvent!=='undefined')start()}
 function metresBetween(a,b){const rad=x=>x*Math.PI/180,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),lat1=rad(a.lat),lat2=rad(b.lat),h=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;return 6371000*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
 function stepText(step){const m=step.maneuver||{},type=m.type||'continue',mod=m.modifier||'',road=step.name?' onto '+step.name:'';let action='Continue';if(type==='turn')action='Turn '+mod;else if(type==='new name'||type==='continue')action=mod==='straight'?'Continue straight':'Continue';else if(type==='merge')action='Merge '+mod;else if(type==='fork')action='Keep '+mod+' at the fork';else if(type==='roundabout'||type==='rotary')action='At the roundabout, take the exit';else if(type==='on ramp')action='Take the ramp';else if(type==='off ramp')action='Take the exit ramp';else if(type==='end of road')action='At the end of the road, turn '+mod;else if(type==='arrive')action='You have arrived';else if(type==='depart')action='Start by continuing';return action+road}
