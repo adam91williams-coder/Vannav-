@@ -53,6 +53,48 @@ body.nav-mode .nav-turn{color:#12354d}
 @media(min-width:700px){.content{padding:22px;gap:18px}.hero{padding:28px 30px}.hero h2{font-size:34px}.hero:after{font-size:94px}#map{height:440px}}
 @media(max-width:390px){.hero{padding:18px 16px}.hero h2{font-size:25px}.hero:after{font-size:61px;right:8px}.hero p{max-width:78%}.content{padding:10px}.card{padding:14px}.row{gap:7px}.btn{padding:12px 10px;font-size:14px}}
 
+
+/* Reference-inspired VanNav redesign: sky, road, bright cards and clear actions */
+:root{--navy:#dff5ff;--panel:#fff;--panel2:#e9f8ff;--cyan:#08bcd4;--blue:#1479ef;--ink:#112d43;--muted:#57768c;--line:#c5e5f4;--warn:#8b5b08;--danger:#c3334a;--green:#168454}
+html{background:#dff5ff}
+body{background:linear-gradient(180deg,#b9edff 0,#e9f9ff 250px,#eff9ff 100%);color:#112d43}
+.app{max-width:760px;padding-bottom:94px}
+.top{background:linear-gradient(180deg,#a7eaff,#e6f9ff);border-bottom:1px solid #b7e3f4;box-shadow:none;padding:13px 16px}
+.brand{gap:11px}.logo{width:47px;height:47px;border-radius:16px;background:linear-gradient(145deg,#0879ec,#16d0dc);color:white;box-shadow:0 4px 0 #0c65bc30;font-size:25px}
+.brand h1{font-size:26px;color:#102b43;letter-spacing:-1px}.brand small{font-size:10px;color:#3f6c84;letter-spacing:1px;font-weight:850}.status{background:#dcf8e8;color:#147849;border:1px solid #b8ebd0}
+.content{padding:12px;gap:12px}
+.hero{min-height:180px;position:relative;overflow:hidden;border:0;border-radius:25px;padding:21px;background:linear-gradient(180deg,#8fe2ff 0%,#d8f7ff 72%,#b7e9c4 72%,#83d99b 100%);box-shadow:0 5px 0 #b3dbe9;color:#102d43}
+.hero:before{content:"";position:absolute;left:-25px;right:-25px;bottom:20px;height:39px;background:#eafcff;clip-path:polygon(0 80%,20% 20%,40% 70%,62% 10%,80% 70%,100% 25%,100% 100%,0 100%);opacity:.95}
+.hero:after{content:"🚐";position:absolute;right:10px;bottom:22px;font-size:74px;line-height:1.1;filter:drop-shadow(0 5px 2px #215c5533);transform:scaleX(-1)}
+.hero .eyebrow{color:#087f9c;position:relative;z-index:1}.hero h2{font-size:28px;line-height:1.03;max-width:69%;margin:9px 0;color:#0e2a42;position:relative;z-index:1;letter-spacing:-.8px}.hero p{font-size:12px;line-height:1.4;color:#24536a;max-width:68%;position:relative;z-index:1}
+.card{background:#fff;border:1px solid #d4eaf4;border-radius:22px;padding:15px;box-shadow:0 4px 0 #b9deed55}
+.card h3{font-size:18px;color:#122e44;margin-bottom:12px}
+.field input,.field select,.stop-row input{background:#f5fbfe;border:1.5px solid #c8e3ef;color:#16364d;border-radius:13px;padding:13px}
+.field label,.toggle label{color:#507086}
+.btn{background:linear-gradient(110deg,#0878ed,#0bbbd4);border-radius:15px;color:#fff;box-shadow:0 4px 0 #1260ba24;padding:13px}
+.btn.secondary{background:#e3f6ff;border:1px solid #bce7f6;color:#1265b1;box-shadow:none}
+.btn.ghost{background:#fff;border:1px solid #cce3ef;color:#507086;box-shadow:none}
+#map{height:350px;border-radius:21px;border:2px solid #fff;box-shadow:0 2px 8px #4b8ba422}
+.stats{gap:6px}.stat{background:#eef9ff;border:1px solid #dceff7;border-radius:14px}.stat strong{color:#1466a8}.stat span{color:#56788d;font-size:10px}
+.chip{background:#dcf8ff;color:#087d9b}
+.tabs{background:#ffffffed;border-top:1px solid #d1e8f3;box-shadow:0 -5px 20px #16547512;padding-top:7px;backdrop-filter:blur(18px)}
+.tabs button{color:#638095;font-size:11px}.tabs button.active{background:#dff7ff;color:#087eb0}.tabs button span{font-size:21px}
+.notice{background:#fff7e7;border:1px solid #f0dfb7;color:#815811;border-radius:16px}
+.report{background:#f5fbfe;border-color:#d7eaf3}
+#page-van .card:first-child:before{content:"🚐";display:block;text-align:center;font-size:76px;line-height:1.1;padding:10px 0 16px;background:linear-gradient(180deg,#d9f5ff,#f8fdff);border-radius:18px;margin-bottom:14px}
+#page-roads .card,#page-reports .card{box-shadow:0 4px 0 #b9deed44}
+#page-roads .toggle select{border:1px solid #cce5f0;background:#effaff;color:#176ca3;border-radius:10px;padding:8px}
+.nav-overlay{color:#112d43}
+body.nav-mode .nav-top,body.nav-mode .nav-bottom{background:#ffffffef;border:1px solid #c9e7f4;box-shadow:0 8px 26px #173b5228;color:#112d43;backdrop-filter:blur(18px)}
+body.nav-mode .nav-meta,body.nav-mode .nav-bottom .hint{color:#58768b}
+body.nav-mode .nav-exit{background:#eaf7fc;color:#24506b;border-color:#c8e3ef}
+body.nav-mode .stat{background:#eef9ff;border-color:#dceff7}
+body.nav-mode .nav-turn{color:#102f48}
+.leaflet-control-zoom a{color:#1267a0!important}
+.leaflet-control-attribution{font-size:9px!important}
+@media(min-width:700px){.content{padding:18px;gap:16px}.hero{min-height:210px;padding:27px}.hero h2{font-size:34px}#map{height:430px}}
+@media(max-width:390px){.hero{min-height:166px;padding:17px}.hero h2{font-size:25px}.hero p{font-size:11px}.hero:after{font-size:61px;right:7px}.content{padding:9px}.card{padding:13px}.btn{padding:12px 9px;font-size:14px}}
+
 </style>
 </head>
 <body><div class="app">
